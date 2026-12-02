@@ -10,56 +10,128 @@
 <meta property="og:description" content="Ponpon banyodan kaçıyor! Robot süpürgeye atla, engellerden kaç, kemikleri topla.">
 <meta property="og:image" content="https://oykuky.github.io/fluffy-surfers-site/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--canvas:#FFF3E6;--card:#FFFFFF;--text:#4A3128;--muted:#8A6A5E;--primary:#F06A2F;--pink:#FF6F9C;--soft:#FFE3D2;--line:#F2DCCF}
+:root{--canvas:#FFF4E8;--card:#FFFFFF;--text:#4A3128;--muted:#7D5D52;--primary:#E8601F;--primary-hi:#F06A2F;--link:#B0420C;--pink:#FF6F9C;--pink-soft:#FFE1EA;--soft:#FFE6D6;--line:#F2DCCF;--sky:#BFE9F7;
+  --shadow:0 10px 26px rgba(186,96,52,.14);--sticker:drop-shadow(0 0 0 #fff) drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 10px rgba(150,70,40,.22))}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--canvas);color:var(--text);font:17px/1.6 'Nunito',system-ui,-apple-system,sans-serif}
-a{color:var(--primary)}
-header{max-width:760px;margin:0 auto;padding:20px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--text);text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:10px}
-nav a{margin-left:14px;font-weight:800;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
-.card{background:var(--card);border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 8px 24px rgba(200,110,60,.12)}
-h1{font-weight:900;font-size:34px;line-height:1.15;margin:8px 0 4px}
-h2{font-weight:900;font-size:21px;margin:28px 0 6px}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#F3B99A var(--canvas)}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--text);font:17px/1.65 'Nunito',system-ui,-apple-system,sans-serif;background:var(--canvas);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23F6D9C6' fill-opacity='.55'%3E%3Cellipse cx='30' cy='38' rx='9' ry='7'/%3E%3Ccircle cx='20' cy='26' r='3.6'/%3E%3Ccircle cx='27' cy='22' r='3.6'/%3E%3Ccircle cx='35' cy='22' r='3.6'/%3E%3Ccircle cx='41' cy='27' r='3.6'/%3E%3Cellipse cx='88' cy='96' rx='9' ry='7'/%3E%3Ccircle cx='78' cy='84' r='3.6'/%3E%3Ccircle cx='85' cy='80' r='3.6'/%3E%3Ccircle cx='93' cy='80' r='3.6'/%3E%3Ccircle cx='99' cy='85' r='3.6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#FFE1D1 0,var(--canvas) 520px);
+  background-repeat:repeat,no-repeat}
+::selection{background:var(--pink);color:#fff}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:#8E3307}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:12px}
+h1,h2,.brand,.cta,nav a{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
+header{max-width:820px;margin:0 auto;padding:18px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--text);text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 4px 10px rgba(186,96,52,.25)}
+nav{display:flex;gap:6px}
+nav a{padding:6px 14px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.7)}
+nav a:hover{background:#fff}
+nav a[aria-current]{background:var(--text);color:#fff}
+main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
+.card{position:relative;background:var(--card);border-radius:28px;padding:28px;margin:18px 0;box-shadow:var(--shadow)}
+h1{font-weight:800;font-size:clamp(30px,6vw,40px);line-height:1.1;margin:8px 0 4px;letter-spacing:-.01em}
+h2{font-weight:800;font-size:22px;line-height:1.25;margin:30px 0 6px}
 .meta{color:var(--muted);font-weight:700;margin:0 0 8px}
-.langs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.langs a{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--card);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(200,110,60,.15)}
-.langs a[aria-current]{background:var(--primary);color:#fff}
-.short{background:var(--soft);border-radius:20px;padding:16px 20px}
-.short h2{margin-top:0}
-ul{padding-left:22px}
-li{margin:4px 0}
-.hero{text-align:center;padding:24px 0 8px}
-.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 28px rgba(200,110,60,.25)}
-.tag{color:var(--muted);font-weight:700;font-size:19px;margin:4px 0 0}
-details{border-top:1px solid var(--line);padding:12px 0}
+.st{position:absolute;filter:var(--sticker);pointer-events:none;user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* support: hero */
+.hero{position:relative;text-align:center;padding:10px 0 4px}
+.stage{position:relative;height:420px;max-width:600px;margin:0 auto}
+.stage .logo{position:absolute;left:50%;top:6px;width:min(330px,72%);transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(150,70,40,.2))}
+.stage .pup{width:220px;left:50%;bottom:0;margin-left:-110px;animation:float 4.5s ease-in-out infinite}
+.stage .s1{width:96px;left:4%;top:196px;--r:-18deg}
+.stage .s2{width:76px;right:6%;top:182px;--r:14deg}
+.stage .s3{width:70px;left:12%;bottom:18px;--r:10deg}
+.stage .s4{width:84px;right:10%;bottom:12px;--r:-8deg}
+.stage .s5{width:56px;left:22%;top:168px;--r:16deg}
+.stage .st:not(.pup){transform:rotate(var(--r));animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.stage .s2{animation-delay:.08s}.stage .s3{animation-delay:.16s}.stage .s4{animation-delay:.24s}.stage .s5{animation-delay:.32s}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.18) 10% 60%,rgba(191,233,247,.35) 61%);border:2px solid rgba(255,255,255,.85);box-shadow:inset -4px -6px 10px rgba(255,111,156,.12)}
+.tag{color:var(--muted);font-weight:700;font-size:19px;max-width:30ch;margin:10px auto 0;text-wrap:balance}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 26px 14px;border-radius:999px;background:linear-gradient(var(--primary-hi),#D2561A);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:inset 0 -5px 0 #C24E17,0 10px 20px rgba(232,96,31,.3);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #C24E17,0 4px 10px rgba(232,96,31,.3)}
+.cta.alt{background:linear-gradient(#EE5689,#D63F74);box-shadow:inset 0 -5px 0 #D9467A,0 10px 20px rgba(255,111,156,.3)}
+.cta svg{width:20px;height:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 0}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1290/2796;border-radius:24px;border:5px solid #fff;box-shadow:var(--shadow);background:var(--soft)}
+.gallery img:nth-child(1){transform:rotate(-2deg)}.gallery img:nth-child(3){transform:rotate(2deg)}
+.worlds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:18px 8px 22px;margin:8px 0 0;justify-content:space-between}
+.worlds::-webkit-scrollbar{display:none}
+.worlds img{flex:0 0 auto;width:70px;height:auto;filter:var(--sticker)}
+.worlds img:nth-child(odd){transform:rotate(-6deg)}.worlds img:nth-child(even){transform:rotate(5deg) translateY(6px)}
+.faq h2{margin-top:4px}
+.faq .st{width:92px;right:-14px;top:-30px;transform:rotate(12deg)}
+details{border-top:2px dashed var(--line);padding:12px 0}
 details:first-of-type{border-top:0}
-summary{font-weight:800;cursor:pointer}
-footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:15px}
-.cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:14px 28px 17px;border-radius:999px;background:linear-gradient(#FF8A4C,var(--primary));color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:inset 0 -5px 0 #C9501C,0 10px 22px rgba(240,106,47,.35)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 0}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:1290/2796;border-radius:22px;box-shadow:0 8px 22px rgba(200,110,60,.2);background:var(--soft)}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23E8601F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+details[open] summary::before{transform:rotate(45deg)}
+summary:hover{color:var(--link)}
+details p{margin:8px 0 2px 36px}
+/* privacy */
+.doc-head{position:relative;padding:10px 140px 4px 0;min-height:130px}
+.doc-head .st{width:124px;right:0;top:-6px;transform:rotate(6deg)}
+.doc-head .st.small{width:62px;right:104px;top:84px;transform:rotate(-16deg)}
+.doc{padding:30px clamp(20px,4vw,40px)}
+.doc p{max-width:68ch}
+.short{background:var(--pink-soft);border-radius:22px;padding:18px 22px 10px;margin:20px 0 6px}
+.short h2{margin:0 0 4px;font-size:20px}
+.short ul{padding-left:0;list-style:none;margin:0}
+.short li{position:relative;padding-left:30px;margin:8px 0}
+.short li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6F9C'%3E%3Cellipse cx='12' cy='15.5' rx='5.5' ry='4.5'/%3E%3Ccircle cx='5.5' cy='10' r='2.3'/%3E%3Ccircle cx='9.5' cy='6' r='2.3'/%3E%3Ccircle cx='14.5' cy='6' r='2.3'/%3E%3Ccircle cx='18.5' cy='10' r='2.3'/%3E%3C/svg%3E") center/contain no-repeat}
+.doc h2{display:flex;align-items:center;gap:10px}
+.doc h2::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 5px var(--soft)}
+.short h2::before{display:none}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;justify-content:center}
+.langs a{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(186,96,52,.15)}
+.langs a[aria-current]{background:var(--text);color:#fff}
+footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:15px;text-align:center}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(0)}to{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.stage .st{animation:none!important}}
 @media (max-width:600px){
-  .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:8px -16px 0;scrollbar-width:none}
+  header{flex-wrap:nowrap}
+  .brand{font-size:18px}.brand img{width:36px;height:36px}
+  nav a{padding:5px 11px;font-size:15px}
+  .stage{height:350px}
+  .stage .logo{width:min(270px,78%)}
+  .stage .pup{width:170px;margin-left:-85px}
+  .stage .s1{width:70px;left:0;top:178px}.stage .s2{width:58px;right:2%;top:168px}.stage .s3{width:54px;left:6%}.stage .s4{width:62px;right:4%}.stage .s5{display:none}
+  .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 16px;margin:8px -16px 0;scrollbar-width:none}
   .gallery::-webkit-scrollbar{display:none}
-  .gallery img{scroll-snap-align:center}
+  .gallery img{scroll-snap-align:center;transform:none!important}
+  .worlds{justify-content:flex-start}
+  .worlds img{width:62px}
+  .doc-head{padding-right:96px;min-height:110px}
+  .doc-head{padding-top:18px}
+  .doc-head .st{width:84px;top:20px}.doc-head .st.small{display:none}
+  .faq .st{width:70px;right:-6px;top:-26px}
+  details p{margin-left:0}
 }
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="/fluffy-surfers-site/tr/"><img src="/fluffy-surfers-site/icon.png" alt="">Fluffy Surfers</a>
-<nav><a href="/fluffy-surfers-site/tr/">Destek</a><a href="/fluffy-surfers-site/tr/privacy/">Gizlilik</a></nav>
+<nav><a href="/fluffy-surfers-site/tr/" aria-current='page'>Destek</a><a href="/fluffy-surfers-site/tr/privacy/">Gizlilik</a></nav>
 </header>
 <main>
-<div class="hero"><img src="/fluffy-surfers-site/icon.png" alt="Fluffy Surfers"><h1>Fluffy Surfers</h1><p class="tag">Ponpon banyodan kaçıyor! Robot süpürgeye atla, engellerden kaç, kemikleri topla.</p>
-<a class="cta" href="mailto:hello.manifiora@gmail.com?subject=Fluffy%20Surfers">Bize yaz</a></div>
-<div class="gallery"><img src="/fluffy-surfers-site/img/1-ponpon.jpg" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/3-dunyalar.jpg" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/8-gorevler.jpg" alt="" loading="lazy"></div>
-<div class="card"><p>Bir sorun mu var ya da önerin mi var? Bize yaz, en kısa sürede dönelim. <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></p><h2>Sık sorulanlar</h2><details><summary>İlerlemem nerede saklanıyor?</summary><p>Seviyeler, yıldızlar, mamalar, kemikler, robotlar ve kostümler cihazında saklanır ve iCloud açıksa Apple hesabının iCloud alanına yedeklenir. Oyunu silip yeniden yüklediğinde ya da yeni bir iPhone'da ilerlemen geri gelir.</p></details><details><summary>Oyunda reklam ya da satın alma var mı?</summary><p>Reklam yok. İsteğe bağlı mama ve kemik paketleri App Store üzerinden satın alınabilir; ama her şey oyunda kazanılan mama ve kemiklerle de açılır. Başlangıç paketini Ayarlar › Satın Alımları Geri Yükle ile geri yükleyebilirsin.</p></details><details><summary>İnternet gerekiyor mu?</summary><p>Hayır, oyun çevrimdışı da oynanır. İnternet varken anonim oyun istatistikleri gönderilir; bunu Ayarlar’daki “Veri Paylaşımı” ile kapatabilirsin.</p></details><details><summary>Dili nasıl değiştiririm?</summary><p>Başlangıç ekranının üstündeki dil butonuna dokun. Oyun 8 dilde oynanabiliyor.</p></details><details><summary>Kemikleri ve robotları nasıl kullanırım?</summary><p>Her seviyede 3 gizli kemik var. Kazandığın seviyelerde bulduğun kemikler birikir; Dükkân › Robot sekmesinde mama ve kemikle yeni robotlar alıp yükseltebilirsin.</p></details></div>
+<section class="hero"><div class="stage"><span class="bubble" style="left:6%;top:30%;width:46px;height:46px" aria-hidden="true"></span><span class="bubble" style="left:84%;top:18%;width:30px;height:30px" aria-hidden="true"></span><span class="bubble" style="left:92%;top:62%;width:54px;height:54px" aria-hidden="true"></span><span class="bubble" style="left:16%;top:74%;width:26px;height:26px" aria-hidden="true"></span><span class="bubble" style="left:70%;top:4%;width:22px;height:22px" aria-hidden="true"></span>
+<h1 class="sr">Fluffy Surfers</h1><img class="logo" src="/fluffy-surfers-site/img/st/logo.webp" width="330" alt="Fluffy Surfers">
+<img class="st s1" src="/fluffy-surfers-site/img/st/kemik.webp" width="96" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st s2" src="/fluffy-surfers-site/img/st/miknatis.webp" width="76" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st s3" src="/fluffy-surfers-site/img/st/ordek.webp" width="70" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st s4" src="/fluffy-surfers-site/img/st/hediye.webp" width="84" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st s5" src="/fluffy-surfers-site/img/st/yildiz.webp" width="62" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st pup" src="/fluffy-surfers-site/img/st/ponpon-sorf.webp" width="230" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</div><p class="tag">Ponpon banyodan kaçıyor! Robot süpürgeye atla, engellerden kaç, kemikleri topla.</p>
+<div class="actions"><a class="cta" href="https://apps.apple.com/app/id6841174502"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.4-.9-2.4-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>App Store'da indir</a><a class="cta alt" href="mailto:hello.manifiora@gmail.com?subject=Fluffy%20Surfers">Bize yaz</a></div></section>
+<div class="gallery"><img src="/fluffy-surfers-site/img/tr/1-ponpon.jpg" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/tr/3-dunyalar.jpg" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/tr/8-gorevler.jpg" alt="" loading="lazy"></div>
+<div class="worlds" aria-hidden="true"><img src="/fluffy-surfers-site/img/st/dunya-salon.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-mutfak.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-bahce.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-lunapark.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-plaj.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-orman.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-kar.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-seker.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-havuz.webp" width="70" alt="" loading="lazy"><img src="/fluffy-surfers-site/img/st/dunya-uzay.webp" width="70" alt="" loading="lazy"></div>
+<div class="card faq"><img class="st " src="/fluffy-surfers-site/img/st/kupa.webp" width="92" alt="" aria-hidden="true" loading="lazy" decoding="async"><h2>Sık sorulanlar</h2><details><summary>İlerlemem nerede saklanıyor?</summary><p>Seviyeler, yıldızlar, mamalar, kemikler, robotlar ve kostümler cihazında saklanır ve iCloud açıksa Apple hesabının iCloud alanına yedeklenir. Oyunu silip yeniden yüklediğinde ya da yeni bir iPhone'da ilerlemen geri gelir.</p></details><details><summary>Oyunda reklam ya da satın alma var mı?</summary><p>Reklam yok. İsteğe bağlı mama ve kemik paketleri App Store üzerinden satın alınabilir; ama her şey oyunda kazanılan mama ve kemiklerle de açılır. Başlangıç paketini Ayarlar › Satın Alımları Geri Yükle ile geri yükleyebilirsin.</p></details><details><summary>İnternet gerekiyor mu?</summary><p>Hayır, oyun çevrimdışı da oynanır. İnternet varken anonim oyun istatistikleri gönderilir; bunu Ayarlar’daki “Veri Paylaşımı” ile kapatabilirsin.</p></details><details><summary>Dili nasıl değiştiririm?</summary><p>Başlangıç ekranının üstündeki dil butonuna dokun. Oyun 8 dilde oynanabiliyor.</p></details><details><summary>Kemikleri ve robotları nasıl kullanırım?</summary><p>Her seviyede 3 gizli kemik var. Kazandığın seviyelerde bulduğun kemikler birikir; Dükkân › Robot sekmesinde mama ve kemikle yeni robotlar alıp yükseltebilirsin.</p></details><p>Bir sorun mu var ya da önerin mi var? Bize yaz, en kısa sürede dönelim. <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></p></div>
 <ul class="langs"><li><a href="/fluffy-surfers-site/tr/" aria-current>Türkçe</a></li><li><a href="/fluffy-surfers-site/en/">English</a></li></ul>
 </main>
 <footer>© 2026 Fluffy Surfers · <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></footer>

@@ -10,54 +10,122 @@
 <meta property="og:description" content="Ponpon banyodan kaçıyor! Robot süpürgeye atla, engellerden kaç, kemikleri topla.">
 <meta property="og:image" content="https://oykuky.github.io/fluffy-surfers-site/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--canvas:#FFF3E6;--card:#FFFFFF;--text:#4A3128;--muted:#8A6A5E;--primary:#F06A2F;--pink:#FF6F9C;--soft:#FFE3D2;--line:#F2DCCF}
+:root{--canvas:#FFF4E8;--card:#FFFFFF;--text:#4A3128;--muted:#7D5D52;--primary:#E8601F;--primary-hi:#F06A2F;--link:#B0420C;--pink:#FF6F9C;--pink-soft:#FFE1EA;--soft:#FFE6D6;--line:#F2DCCF;--sky:#BFE9F7;
+  --shadow:0 10px 26px rgba(186,96,52,.14);--sticker:drop-shadow(0 0 0 #fff) drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 10px rgba(150,70,40,.22))}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--canvas);color:var(--text);font:17px/1.6 'Nunito',system-ui,-apple-system,sans-serif}
-a{color:var(--primary)}
-header{max-width:760px;margin:0 auto;padding:20px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--text);text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:10px}
-nav a{margin-left:14px;font-weight:800;text-decoration:none}
-main{max-width:760px;margin:0 auto;padding:8px 16px 48px}
-.card{background:var(--card);border-radius:24px;padding:24px;margin:16px 0;box-shadow:0 8px 24px rgba(200,110,60,.12)}
-h1{font-weight:900;font-size:34px;line-height:1.15;margin:8px 0 4px}
-h2{font-weight:900;font-size:21px;margin:28px 0 6px}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#F3B99A var(--canvas)}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--text);font:17px/1.65 'Nunito',system-ui,-apple-system,sans-serif;background:var(--canvas);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23F6D9C6' fill-opacity='.55'%3E%3Cellipse cx='30' cy='38' rx='9' ry='7'/%3E%3Ccircle cx='20' cy='26' r='3.6'/%3E%3Ccircle cx='27' cy='22' r='3.6'/%3E%3Ccircle cx='35' cy='22' r='3.6'/%3E%3Ccircle cx='41' cy='27' r='3.6'/%3E%3Cellipse cx='88' cy='96' rx='9' ry='7'/%3E%3Ccircle cx='78' cy='84' r='3.6'/%3E%3Ccircle cx='85' cy='80' r='3.6'/%3E%3Ccircle cx='93' cy='80' r='3.6'/%3E%3Ccircle cx='99' cy='85' r='3.6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#FFE1D1 0,var(--canvas) 520px);
+  background-repeat:repeat,no-repeat}
+::selection{background:var(--pink);color:#fff}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:#8E3307}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:12px}
+h1,h2,.brand,.cta,nav a{font-family:'Baloo 2','Nunito',system-ui,sans-serif}
+header{max-width:820px;margin:0 auto;padding:18px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--text);text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 4px 10px rgba(186,96,52,.25)}
+nav{display:flex;gap:6px}
+nav a{padding:6px 14px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.7)}
+nav a:hover{background:#fff}
+nav a[aria-current]{background:var(--text);color:#fff}
+main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
+.card{position:relative;background:var(--card);border-radius:28px;padding:28px;margin:18px 0;box-shadow:var(--shadow)}
+h1{font-weight:800;font-size:clamp(30px,6vw,40px);line-height:1.1;margin:8px 0 4px;letter-spacing:-.01em}
+h2{font-weight:800;font-size:22px;line-height:1.25;margin:30px 0 6px}
 .meta{color:var(--muted);font-weight:700;margin:0 0 8px}
-.langs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.langs a{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--card);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(200,110,60,.15)}
-.langs a[aria-current]{background:var(--primary);color:#fff}
-.short{background:var(--soft);border-radius:20px;padding:16px 20px}
-.short h2{margin-top:0}
-ul{padding-left:22px}
-li{margin:4px 0}
-.hero{text-align:center;padding:24px 0 8px}
-.hero img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 28px rgba(200,110,60,.25)}
-.tag{color:var(--muted);font-weight:700;font-size:19px;margin:4px 0 0}
-details{border-top:1px solid var(--line);padding:12px 0}
+.st{position:absolute;filter:var(--sticker);pointer-events:none;user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* support: hero */
+.hero{position:relative;text-align:center;padding:10px 0 4px}
+.stage{position:relative;height:420px;max-width:600px;margin:0 auto}
+.stage .logo{position:absolute;left:50%;top:6px;width:min(330px,72%);transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(150,70,40,.2))}
+.stage .pup{width:220px;left:50%;bottom:0;margin-left:-110px;animation:float 4.5s ease-in-out infinite}
+.stage .s1{width:96px;left:4%;top:196px;--r:-18deg}
+.stage .s2{width:76px;right:6%;top:182px;--r:14deg}
+.stage .s3{width:70px;left:12%;bottom:18px;--r:10deg}
+.stage .s4{width:84px;right:10%;bottom:12px;--r:-8deg}
+.stage .s5{width:56px;left:22%;top:168px;--r:16deg}
+.stage .st:not(.pup){transform:rotate(var(--r));animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.stage .s2{animation-delay:.08s}.stage .s3{animation-delay:.16s}.stage .s4{animation-delay:.24s}.stage .s5{animation-delay:.32s}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.18) 10% 60%,rgba(191,233,247,.35) 61%);border:2px solid rgba(255,255,255,.85);box-shadow:inset -4px -6px 10px rgba(255,111,156,.12)}
+.tag{color:var(--muted);font-weight:700;font-size:19px;max-width:30ch;margin:10px auto 0;text-wrap:balance}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:12px 26px 14px;border-radius:999px;background:linear-gradient(var(--primary-hi),#D2561A);color:#fff;font-weight:800;font-size:19px;text-decoration:none;box-shadow:inset 0 -5px 0 #C24E17,0 10px 20px rgba(232,96,31,.3);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 #C24E17,0 4px 10px rgba(232,96,31,.3)}
+.cta.alt{background:linear-gradient(#EE5689,#D63F74);box-shadow:inset 0 -5px 0 #D9467A,0 10px 20px rgba(255,111,156,.3)}
+.cta svg{width:20px;height:20px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 0}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:1290/2796;border-radius:24px;border:5px solid #fff;box-shadow:var(--shadow);background:var(--soft)}
+.gallery img:nth-child(1){transform:rotate(-2deg)}.gallery img:nth-child(3){transform:rotate(2deg)}
+.worlds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:18px 8px 22px;margin:8px 0 0;justify-content:space-between}
+.worlds::-webkit-scrollbar{display:none}
+.worlds img{flex:0 0 auto;width:70px;height:auto;filter:var(--sticker)}
+.worlds img:nth-child(odd){transform:rotate(-6deg)}.worlds img:nth-child(even){transform:rotate(5deg) translateY(6px)}
+.faq h2{margin-top:4px}
+.faq .st{width:92px;right:-14px;top:-30px;transform:rotate(12deg)}
+details{border-top:2px dashed var(--line);padding:12px 0}
 details:first-of-type{border-top:0}
-summary{font-weight:800;cursor:pointer}
-footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:15px}
-.cta{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;padding:14px 28px 17px;border-radius:999px;background:linear-gradient(#FF8A4C,var(--primary));color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:inset 0 -5px 0 #C9501C,0 10px 22px rgba(240,106,47,.35)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 0}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:1290/2796;border-radius:22px;box-shadow:0 8px 22px rgba(200,110,60,.2);background:var(--soft)}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23E8601F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s cubic-bezier(.2,.9,.3,1)}
+details[open] summary::before{transform:rotate(45deg)}
+summary:hover{color:var(--link)}
+details p{margin:8px 0 2px 36px}
+/* privacy */
+.doc-head{position:relative;padding:10px 140px 4px 0;min-height:130px}
+.doc-head .st{width:124px;right:0;top:-6px;transform:rotate(6deg)}
+.doc-head .st.small{width:62px;right:104px;top:84px;transform:rotate(-16deg)}
+.doc{padding:30px clamp(20px,4vw,40px)}
+.doc p{max-width:68ch}
+.short{background:var(--pink-soft);border-radius:22px;padding:18px 22px 10px;margin:20px 0 6px}
+.short h2{margin:0 0 4px;font-size:20px}
+.short ul{padding-left:0;list-style:none;margin:0}
+.short li{position:relative;padding-left:30px;margin:8px 0}
+.short li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6F9C'%3E%3Cellipse cx='12' cy='15.5' rx='5.5' ry='4.5'/%3E%3Ccircle cx='5.5' cy='10' r='2.3'/%3E%3Ccircle cx='9.5' cy='6' r='2.3'/%3E%3Ccircle cx='14.5' cy='6' r='2.3'/%3E%3Ccircle cx='18.5' cy='10' r='2.3'/%3E%3C/svg%3E") center/contain no-repeat}
+.doc h2{display:flex;align-items:center;gap:10px}
+.doc h2::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 5px var(--soft)}
+.short h2::before{display:none}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;justify-content:center}
+.langs a{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 2px 6px rgba(186,96,52,.15)}
+.langs a[aria-current]{background:var(--text);color:#fff}
+footer{max-width:820px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:15px;text-align:center}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(0)}to{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.stage .st{animation:none!important}}
 @media (max-width:600px){
-  .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 14px;margin:8px -16px 0;scrollbar-width:none}
+  header{flex-wrap:nowrap}
+  .brand{font-size:18px}.brand img{width:36px;height:36px}
+  nav a{padding:5px 11px;font-size:15px}
+  .stage{height:350px}
+  .stage .logo{width:min(270px,78%)}
+  .stage .pup{width:170px;margin-left:-85px}
+  .stage .s1{width:70px;left:0;top:178px}.stage .s2{width:58px;right:2%;top:168px}.stage .s3{width:54px;left:6%}.stage .s4{width:62px;right:4%}.stage .s5{display:none}
+  .gallery{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 16px;margin:8px -16px 0;scrollbar-width:none}
   .gallery::-webkit-scrollbar{display:none}
-  .gallery img{scroll-snap-align:center}
+  .gallery img{scroll-snap-align:center;transform:none!important}
+  .worlds{justify-content:flex-start}
+  .worlds img{width:62px}
+  .doc-head{padding-right:96px;min-height:110px}
+  .doc-head{padding-top:18px}
+  .doc-head .st{width:84px;top:20px}.doc-head .st.small{display:none}
+  .faq .st{width:70px;right:-6px;top:-26px}
+  details p{margin-left:0}
 }
 </style>
 </head>
 <body>
 <header>
 <a class="brand" href="/fluffy-surfers-site/tr/"><img src="/fluffy-surfers-site/icon.png" alt="">Fluffy Surfers</a>
-<nav><a href="/fluffy-surfers-site/tr/">Destek</a><a href="/fluffy-surfers-site/tr/privacy/">Gizlilik</a></nav>
+<nav><a href="/fluffy-surfers-site/tr/">Destek</a><a href="/fluffy-surfers-site/tr/privacy/" aria-current='page'>Gizlilik</a></nav>
 </header>
 <main>
-<h1>Gizlilik Politikası</h1><p class="meta">Fluffy Surfers · Son güncelleme: 2 Aralık 2026</p>
-<div class="card"><p>Bu Gizlilik Politikası, geliştirici ve veri sorumlusu olarak Manifiora'nın (“biz”) iOS için Fluffy Surfers oyununu (“Uygulama”) ve bu web sitesini kullandığında bilgileri nasıl işlediğini açıklar. Soruların varsa bize <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a> adresinden yazabilirsin.</p><div class="short"><ul><li>Hesap yok, kayıt yok, reklam yok. Adını, e-postanı ya da rehberini asla istemeyiz.</li><li>Oyun kaydın cihazında ve iCloud açıksa kendi iCloud hesabında saklanır; bizde kopyası yoktur.</li><li>İsteğe bağlı satın almalar Apple'ın App Store'u üzerinden yapılır ve RevenueCat ile doğrulanır; ödeme bilgilerini görmeyiz.</li><li>Oyunu geliştirmek için anonim oyun istatistiklerinde Google Analytics for Firebase'i, çökmeleri düzeltmek için Firebase Crashlytics'i kullanırız.</li><li>İkisini de istediğin zaman Ayarlar’daki “Veri Paylaşımı” anahtarından kapatabilirsin.</li><li>İzleme yok, reklam kimliği (IDFA) yok ve bilgilerini asla satmayız.</li></ul></div><h2>1. Cihazında ve iCloud'da saklanan bilgiler</h2><p>İlerlemeni kaydetmek için Uygulama şunları cihazında saklar: açılan seviyeler ve yıldızlar, mama ve kemik sayısı, robotlar ve seviyeleri, kostümler, görevler, günlük hediye serisi, başarımlar, Ponpon'un mutluluk durumu ve ayarlar. iCloud açıksa aynı kayıt, Apple'ın iCloud anahtar-değer deposu üzerinden kendi Apple hesabına yedeklenir; böylece yeniden yüklemede ya da yeni cihazda ilerlemen geri gelir. Bu kayıt bize gönderilmez; iCloud yedeğini iPhone Ayarlar › Apple hesabın › iCloud bölümünden yönetebilirsin.</p><h2>2. Kullanım istatistikleri — Google Analytics for Firebase</h2><p>Oyunun nasıl oynandığını anlamak ve geliştirmek için (örneğin fazla zor seviyeleri bulmak için) Uygulama, bir Google hizmeti olan Google Analytics for Firebase'i kullanır. Kaydedilen olaylar: Uygulamanın açılması, bir seviyenin başlatılması, kazanılması ya da kaybedilmesi (seviye numarası, dünya, süre, yıldız ve ilerleme), oyun içi mama ile yapılan alımlar ve robot yükseltmeleri, görev setlerinin bitirilmesi ve Ponpon'un beslenmesi. Bunlarla birlikte Google Analytics şu teknik bilgileri alır: Firebase'in bu kurulum için oluşturduğu rastgele bir kimlik, cihaz modeli, işletim sistemi ve Uygulama sürümü, dil ve ülke ya da bölge (IP adresinden çıkarılır, IP adresi saklanmaz). Uygulama reklam kimliği (IDFA) ve satıcı kimliği (IDFV) olmadan çalışır; Google Analytics'in reklam özellikleri kapalıdır ve bu veriler asla reklam ya da izleme için kullanılmaz.</p><h2>3. Çökme raporları — Firebase Crashlytics</h2><p>Uygulama çökerse ya da bir hatayla karşılaşırsa Firebase Crashlytics, sorunu düzeltebilmemiz için teknik bir rapor gönderir: hatanın ne olduğu ve kodda nerede oluştuğu, cihaz modeli, işletim sistemi ve Uygulama sürümü, o andaki cihaz durumu (boş bellek gibi), zaman, rastgele bir kurulum kimliği ve oynanan seviye numarası. Rapor adını, e-postanı ya da oyun kaydını içermez.</p><h2>4. Uygulama ayarları — Firebase Remote Config</h2><p>Uygulama açıldığında Firebase Remote Config'ten birkaç oyun ayarı indirebilir (örneğin hafta sonu etkinliği için mama çarpanı ya da başlangıç ekranındaki bir duyuru). Bunun için yukarıdaki rastgele kurulum kimliği kullanılır; kişisel bilgi gönderilmez.</p><h2>5. Satın almalar — App Store ve RevenueCat</h2><p>Mama ve kemik paketleri isteğe bağlıdır ve Apple'ın App Store'u üzerinden satın alınır; ödeme ve fatura bilgilerini Apple işler, biz görmeyiz. Satın almayı doğrulamak ve başlangıç paketini geri yükleyebilmek için Uygulama RevenueCat hizmetini kullanır: RevenueCat'e Apple'ın satın alma makbuzu, satın alınan ürün, tarih, ülke ve bu kurulum için oluşturulan rastgele bir kimlik gönderilir. Adın ya da e-postan gönderilmez.</p><h2>6. Game Center</h2><p>Sıralama ve başarımlar Apple'ın Game Center hizmetiyle çalışır. Game Center'a giriş yaparsan en yüksek seviyen, toplam yıldızın ve kazandığın başarımlar Apple'a gönderilir ve Game Center ayarlarına göre arkadaşlarına görünebilir. Bu veriler Apple'ın gizlilik politikasına tabidir; giriş yapmak isteğe bağlıdır.</p><h2>7. Toplamadığımız bilgiler</h2><p>Uygulamada hesap, sohbet, kullanıcı içeriği ya da reklam yoktur; bildirimler yalnızca cihazında planlanan yerel hatırlatmalardır. Uygulama Uygulama İzleme Şeffaflığı (ATT) izni istemez; konumuna, rehberine, fotoğraflarına, kamerana ya da mikrofonuna erişmez.</p><h2>8. Paylaşma</h2><p>Kişisel bilgileri satmayız ya da kiralamayız. Uygulamadan veri alan üçüncü taraflar, yukarıda anlatılan hizmet sağlayıcılarımızdır: Firebase hizmetleri için Google ve satın alma doğrulaması için RevenueCat. Game Center ve iCloud verilerini Apple kendi hizmeti olarak işler.</p><h2>9. Çocuklar</h2><p>Uygulama her yaştan oyuncuya uygun bir oyundur. Çocuklardan bilerek kişisel bilgi toplamayız; toplanan oyun istatistikleri anonimdir. Bir sorun olduğunu düşünüyorsan bize yaz.</p><h2>10. Saklama</h2><p>Kullanım istatistikleri Google Analytics'te en fazla 14 ay, çökme raporları Firebase Crashlytics'te 90 gün saklanır ve ardından silinir. Satın alma kayıtları, satın almaları geri yükleyebilmen ve yasal yükümlülükler için RevenueCat'te saklanır. Oyun kaydın cihazında ve kendi iCloud hesabında kalır; bizde kopyası yoktur.</p><h2>11. Hakların</h2><p>Bulunduğun yere bağlı olarak (örneğin GDPR ya da 6698 sayılı KVKK kapsamında) verilerine erişme, sildirme, işlemeye itiraz etme ve şikâyette bulunma hakların olabilir. İstatistikleri ve çökme raporlarını oyunu çalışır ve gelişir tutmaktaki meşru menfaatimize dayanarak işleriz; buna istediğin zaman “Veri Paylaşımı” anahtarıyla ya da bize yazarak itiraz edebilirsin.</p><h2>12. Yurt dışına aktarım ve güvenlik</h2><p>Google ve RevenueCat bu verileri, AB Standart Sözleşme Hükümleri gibi güvencelerle ABD dahil başka ülkelerdeki sunucularda işleyebilir. Veriler şifreli bağlantılar (HTTPS/TLS) üzerinden gönderilir.</p><h2>13. Bu web sitesi</h2><p>Bu sayfalar GitHub Pages üzerinde yayınlanır ve çerez ya da analiz kullanmaz. GitHub siteyi sunarken IP adresi gibi teknik kayıtlar tutabilir.</p><h2>14. Değişiklikler</h2><p>Uygulamanın veri kullanımı değişmeden önce bu politikayı güncelleriz. En üstteki tarih geçerli sürümü gösterir.</p><h2>15. İletişim</h2><p>Manifiora — <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></p></div>
+<div class="doc-head"><img class="st " src="/fluffy-surfers-site/img/st/ponpon-mutlu.webp" width="124" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="st small" src="/fluffy-surfers-site/img/st/kemik.webp" width="62" alt="" aria-hidden="true" loading="lazy" decoding="async"><h1>Gizlilik Politikası</h1><p class="meta">Fluffy Surfers · Son güncelleme: 2 Aralık 2026</p></div>
+<div class="card doc"><p>Bu Gizlilik Politikası, geliştirici ve veri sorumlusu olarak Manifiora'nın (“biz”) iOS için Fluffy Surfers oyununu (“Uygulama”) ve bu web sitesini kullandığında bilgileri nasıl işlediğini açıklar. Soruların varsa bize <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a> adresinden yazabilirsin.</p><div class="short"><h2>Kısaca</h2><ul><li>Hesap yok, kayıt yok, reklam yok. Adını, e-postanı ya da rehberini asla istemeyiz.</li><li>Oyun kaydın cihazında ve iCloud açıksa kendi iCloud hesabında saklanır; bizde kopyası yoktur.</li><li>İsteğe bağlı satın almalar Apple'ın App Store'u üzerinden yapılır ve RevenueCat ile doğrulanır; ödeme bilgilerini görmeyiz.</li><li>Oyunu geliştirmek için anonim oyun istatistiklerinde Google Analytics for Firebase'i, çökmeleri düzeltmek için Firebase Crashlytics'i kullanırız.</li><li>İkisini de istediğin zaman Ayarlar’daki “Veri Paylaşımı” anahtarından kapatabilirsin.</li><li>İzleme yok, reklam kimliği (IDFA) yok ve bilgilerini asla satmayız.</li></ul></div><h2>1. Cihazında ve iCloud'da saklanan bilgiler</h2><p>İlerlemeni kaydetmek için Uygulama şunları cihazında saklar: açılan seviyeler ve yıldızlar, mama ve kemik sayısı, robotlar ve seviyeleri, kostümler, görevler, günlük hediye serisi, başarımlar, Ponpon'un mutluluk durumu ve ayarlar. iCloud açıksa aynı kayıt, Apple'ın iCloud anahtar-değer deposu üzerinden kendi Apple hesabına yedeklenir; böylece yeniden yüklemede ya da yeni cihazda ilerlemen geri gelir. Bu kayıt bize gönderilmez; iCloud yedeğini iPhone Ayarlar › Apple hesabın › iCloud bölümünden yönetebilirsin.</p><h2>2. Kullanım istatistikleri — Google Analytics for Firebase</h2><p>Oyunun nasıl oynandığını anlamak ve geliştirmek için (örneğin fazla zor seviyeleri bulmak için) Uygulama, bir Google hizmeti olan Google Analytics for Firebase'i kullanır. Kaydedilen olaylar: Uygulamanın açılması, bir seviyenin başlatılması, kazanılması ya da kaybedilmesi (seviye numarası, dünya, süre, yıldız ve ilerleme), oyun içi mama ile yapılan alımlar ve robot yükseltmeleri, görev setlerinin bitirilmesi ve Ponpon'un beslenmesi. Bunlarla birlikte Google Analytics şu teknik bilgileri alır: Firebase'in bu kurulum için oluşturduğu rastgele bir kimlik, cihaz modeli, işletim sistemi ve Uygulama sürümü, dil ve ülke ya da bölge (IP adresinden çıkarılır, IP adresi saklanmaz). Uygulama reklam kimliği (IDFA) ve satıcı kimliği (IDFV) olmadan çalışır; Google Analytics'in reklam özellikleri kapalıdır ve bu veriler asla reklam ya da izleme için kullanılmaz.</p><h2>3. Çökme raporları — Firebase Crashlytics</h2><p>Uygulama çökerse ya da bir hatayla karşılaşırsa Firebase Crashlytics, sorunu düzeltebilmemiz için teknik bir rapor gönderir: hatanın ne olduğu ve kodda nerede oluştuğu, cihaz modeli, işletim sistemi ve Uygulama sürümü, o andaki cihaz durumu (boş bellek gibi), zaman, rastgele bir kurulum kimliği ve oynanan seviye numarası. Rapor adını, e-postanı ya da oyun kaydını içermez.</p><h2>4. Uygulama ayarları — Firebase Remote Config</h2><p>Uygulama açıldığında Firebase Remote Config'ten birkaç oyun ayarı indirebilir (örneğin hafta sonu etkinliği için mama çarpanı ya da başlangıç ekranındaki bir duyuru). Bunun için yukarıdaki rastgele kurulum kimliği kullanılır; kişisel bilgi gönderilmez.</p><h2>5. Satın almalar — App Store ve RevenueCat</h2><p>Mama ve kemik paketleri isteğe bağlıdır ve Apple'ın App Store'u üzerinden satın alınır; ödeme ve fatura bilgilerini Apple işler, biz görmeyiz. Satın almayı doğrulamak ve başlangıç paketini geri yükleyebilmek için Uygulama RevenueCat hizmetini kullanır: RevenueCat'e Apple'ın satın alma makbuzu, satın alınan ürün, tarih, ülke ve bu kurulum için oluşturulan rastgele bir kimlik gönderilir. Adın ya da e-postan gönderilmez.</p><h2>6. Game Center</h2><p>Sıralama ve başarımlar Apple'ın Game Center hizmetiyle çalışır. Game Center'a giriş yaparsan en yüksek seviyen, toplam yıldızın ve kazandığın başarımlar Apple'a gönderilir ve Game Center ayarlarına göre arkadaşlarına görünebilir. Bu veriler Apple'ın gizlilik politikasına tabidir; giriş yapmak isteğe bağlıdır.</p><h2>7. Toplamadığımız bilgiler</h2><p>Uygulamada hesap, sohbet, kullanıcı içeriği ya da reklam yoktur; bildirimler yalnızca cihazında planlanan yerel hatırlatmalardır. Uygulama Uygulama İzleme Şeffaflığı (ATT) izni istemez; konumuna, rehberine, fotoğraflarına, kamerana ya da mikrofonuna erişmez.</p><h2>8. Paylaşma</h2><p>Kişisel bilgileri satmayız ya da kiralamayız. Uygulamadan veri alan üçüncü taraflar, yukarıda anlatılan hizmet sağlayıcılarımızdır: Firebase hizmetleri için Google ve satın alma doğrulaması için RevenueCat. Game Center ve iCloud verilerini Apple kendi hizmeti olarak işler.</p><h2>9. Çocuklar</h2><p>Uygulama her yaştan oyuncuya uygun bir oyundur. Çocuklardan bilerek kişisel bilgi toplamayız; toplanan oyun istatistikleri anonimdir. Bir sorun olduğunu düşünüyorsan bize yaz.</p><h2>10. Saklama</h2><p>Kullanım istatistikleri Google Analytics'te en fazla 14 ay, çökme raporları Firebase Crashlytics'te 90 gün saklanır ve ardından silinir. Satın alma kayıtları, satın almaları geri yükleyebilmen ve yasal yükümlülükler için RevenueCat'te saklanır. Oyun kaydın cihazında ve kendi iCloud hesabında kalır; bizde kopyası yoktur.</p><h2>11. Hakların</h2><p>Bulunduğun yere bağlı olarak (örneğin GDPR ya da 6698 sayılı KVKK kapsamında) verilerine erişme, sildirme, işlemeye itiraz etme ve şikâyette bulunma hakların olabilir. İstatistikleri ve çökme raporlarını oyunu çalışır ve gelişir tutmaktaki meşru menfaatimize dayanarak işleriz; buna istediğin zaman “Veri Paylaşımı” anahtarıyla ya da bize yazarak itiraz edebilirsin.</p><h2>12. Yurt dışına aktarım ve güvenlik</h2><p>Google ve RevenueCat bu verileri, AB Standart Sözleşme Hükümleri gibi güvencelerle ABD dahil başka ülkelerdeki sunucularda işleyebilir. Veriler şifreli bağlantılar (HTTPS/TLS) üzerinden gönderilir.</p><h2>13. Bu web sitesi</h2><p>Bu sayfalar GitHub Pages üzerinde yayınlanır ve çerez ya da analiz kullanmaz. GitHub siteyi sunarken IP adresi gibi teknik kayıtlar tutabilir.</p><h2>14. Değişiklikler</h2><p>Uygulamanın veri kullanımı değişmeden önce bu politikayı güncelleriz. En üstteki tarih geçerli sürümü gösterir.</p><h2>15. İletişim</h2><p>Manifiora — <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></p></div>
 <ul class="langs"><li><a href="/fluffy-surfers-site/tr/" aria-current>Türkçe</a></li><li><a href="/fluffy-surfers-site/en/">English</a></li></ul>
 </main>
 <footer>© 2026 Fluffy Surfers · <a href="mailto:hello.manifiora@gmail.com">hello.manifiora@gmail.com</a></footer>
